@@ -1,0 +1,122 @@
+<div class="container">
+  <div class="header">
+    <h1>Controle Financeiro</h1>
+    <button class="btn-voltar" (click)="voltar()">← Voltar</button>
+  </div>
+
+  <div class="filtro">
+    <input 
+      type="text" 
+      [(ngModel)]="filtro" 
+      placeholder="Filtrar por descrição..."
+      class="input-filtro"
+    >
+  </div>
+
+  <div class="botoes-acao">
+    <button class="btn btn-receita" (click)="toggleFormReceita()">
+      + Nova Receita
+    </button>
+    <button class="btn btn-despesa" (click)="toggleFormDespesa()">
+      + Nova Despesa
+    </button>
+  </div>
+
+  <div *ngIf="mostrarFormReceita" class="form-container">
+    <h3>Nova Receita</h3>
+    <div class="form-group">
+      <input 
+        type="text" 
+        [(ngModel)]="novaReceita.descricao" 
+        placeholder="Descrição"
+        class="input-form"
+      >
+    </div>
+    <div class="form-group">
+      <input 
+        type="number" 
+        [(ngModel)]="novaReceita.valor" 
+        placeholder="Valor"
+        class="input-form"
+        min="0"
+        step="0.01"
+      >
+    </div>
+    <div class="form-group">
+      <input 
+        type="text" 
+        [(ngModel)]="novaReceita.categoria" 
+        placeholder="Categoria"
+        class="input-form"
+      >
+    </div>
+    <div class="form-botoes">
+      <button class="btn btn-salvar" (click)="adicionarReceita()">Salvar</button>
+      <button class="btn btn-cancelar" (click)="cancelarReceita()">Cancelar</button>
+    </div>
+  </div>
+
+  <div *ngIf="mostrarFormDespesa" class="form-container">
+    <h3>Nova Despesa</h3>
+    <div class="form-group">
+      <input 
+        type="text" 
+        [(ngModel)]="novaDespesa.descricao" 
+        placeholder="Descrição"
+        class="input-form"
+      >
+    </div>
+    <div class="form-group">
+      <input 
+        type="number" 
+        [(ngModel)]="novaDespesa.valor" 
+        placeholder="Valor"
+        class="input-form"
+        min="0"
+        step="0.01"
+      >
+    </div>
+    <div class="form-group">
+      <input 
+        type="text" 
+        [(ngModel)]="novaDespesa.categoria" 
+        placeholder="Categoria"
+        class="input-form"
+      >
+    </div>
+    <div class="form-botoes">
+      <button class="btn btn-salvar" (click)="adicionarDespesa()">Salvar</button>
+      <button class="btn btn-cancelar" (click)="cancelarDespesa()">Cancelar</button>
+    </div>
+  </div>
+
+  <div class="secao">
+    <h2>Receitas</h2>
+    <div *ngIf="receitasFiltradas.length === 0" class="sem-registros">
+      Nenhuma receita encontrada
+    </div>
+    <div *ngFor="let receita of receitasFiltradas; let i = index" class="item">
+      <div class="info">
+        <strong>{{ receita.descricao }}</strong>
+        <span>R$ {{ receita.valor | number:'1.2-2' }}</span>
+        <small>{{ receita.categoria }}</small>
+      </div>
+      <button class="btn-remover" (click)="removerReceita(i)">×</button>
+    </div>
+  </div>
+
+  <div class="secao">
+    <h2>Despesas</h2>
+    <div *ngIf="despesasFiltradas.length === 0" class="sem-registros">
+      Nenhuma despesa encontrada
+    </div>
+    <div *ngFor="let despesa of despesasFiltradas; let i = index" class="item">
+      <div class="info">
+        <strong>{{ despesa.descricao }}</strong>
+        <span>R$ {{ despesa.valor | number:'1.2-2' }}</span>
+        <small>{{ despesa.categoria }}</small>
+      </div>
+      <button class="btn-remover" (click)="removerDespesa(i)">×</button>
+    </div>
+  </div>
+</div>

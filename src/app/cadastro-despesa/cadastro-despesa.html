@@ -1,0 +1,35 @@
+<h2>Cadastro de Despesa</h2>
+
+<div>
+  <input
+    type="text"
+    placeholder="Descrição"
+    [(ngModel)]="novaDespesa.descricao"
+    name="descricao"
+  />
+
+  <input
+    type="number"
+    placeholder="Valor"
+    [(ngModel)]="novaDespesa.valor"
+    name="valor"
+  />
+
+  <select [(ngModel)]="novaDespesa.categoria" name="categoria">
+    <option value="">Selecione</option>
+    <option *ngFor="let cat of categorias" [value]="cat">{{ cat }}</option>
+  </select>
+
+  <button (click)="adicionar()">Adicionar</button>
+</div>
+
+<hr />
+
+<ul>
+  <li *ngFor="let d of despesa; let i = index">
+    {{ d.descricao }} - {{ d.valor | currency:'BRL' }} ({{ d.categoria }})
+    <button (click)="remover(i)">Excluir</button>
+  </li>
+</ul>
+
+<button (click)="voltar()">Voltar</button>

@@ -1,0 +1,74 @@
+<h2>Relatórios</h2>
+
+<p>
+  <strong>Saldo Final:</strong>
+  <span [ngStyle]="{'color': saldoFinal >= 0 ? 'green' : 'red'}">
+    {{ saldoFinal | currency:'BRL' }}
+  </span>
+</p>
+<p><strong>Total de Receitas:</strong> {{ totalReceitas | currency:'BRL' }}</p>
+<p><strong>Total de Despesas:</strong> {{ totalDespesas | currency:'BRL' }}</p>
+<p><strong>Média das Despesas:</strong> {{ mediaDespesas | currency:'BRL' }}</p>
+
+<h3>Receitas</h3>
+<table border="1">
+  <tr>
+    <th>Descrição</th>
+    <th>Valor</th>
+    <th>Categoria</th>
+    <th>Ações</th>
+  </tr>
+  <tr *ngFor="let r of receitas">
+    <td *ngIf="!r.editando">{{ r.descricao }}</td>
+    <td *ngIf="r.editando"><input [(ngModel)]="r.descricao" /></td>
+
+    <td *ngIf="!r.editando">{{ r.valor | currency:'BRL' }}</td>
+    <td *ngIf="r.editando"><input type="number" [(ngModel)]="r.valor" /></td>
+
+    <td *ngIf="!r.editando">{{ r.categoria }}</td>
+    <td *ngIf="r.editando"><input [(ngModel)]="r.categoria" /></td>
+
+    <td>
+      <button *ngIf="!r.editando" (click)="editarReceita(r)">Editar</button>
+      <button *ngIf="r.editando" (click)="salvarReceita(r)">Salvar</button>
+    </td>
+  </tr>
+</table>
+
+<!-- Despesas -->
+<h3>Despesas</h3>
+<table border="1">
+  <tr>
+    <th>Descrição</th>
+    <th>Valor</th>
+    <th>Categoria</th>
+    <th>Ações</th>
+  </tr>
+  <tr *ngFor="let d of despesas">
+    <td *ngIf="!d.editando">{{ d.descricao }}</td>
+    <td *ngIf="d.editando"><input [(ngModel)]="d.descricao" /></td>
+
+    <td *ngIf="!d.editando">{{ d.valor | currency:'BRL' }}</td>
+    <td *ngIf="d.editando"><input type="number" [(ngModel)]="d.valor" /></td>
+
+    <td *ngIf="!d.editando">{{ d.categoria }}</td>
+    <td *ngIf="d.editando"><input [(ngModel)]="d.categoria" /></td>
+
+    <td>
+      <button *ngIf="!d.editando" (click)="editarDespesa(d)">Editar</button>
+      <button *ngIf="d.editando" (click)="salvarDespesa(d)">Salvar</button>
+    </td>
+  </tr>
+</table>
+
+<h3>Distribuição das Despesas</h3>
+<table border="1">
+  <tr>
+    <th>Categoria</th>
+    <th>Percentual</th>
+  </tr>
+  <tr *ngFor="let item of porcentagens">
+    <td>{{ item.categoria }}</td>
+    <td>{{ item.percentual | number:'1.0-2' }}%</td>
+  </tr>
+</table>
